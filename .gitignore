@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.json
+*.db
+*.csv
+.venv/
+venv/
+.idea/
+.vscode/
+schwab_token.json
+scan_history.db
+backtest_history.db

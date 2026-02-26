@@ -1,0 +1,9 @@
+streamlit>=1.32.0
+plotly>=5.20.0
+pandas>=2.0.0
+numpy>=1.26.0
+requests>=2.31.0
+scikit-learn>=1.4.0
+# Optional — uncomment for live market data:
+# openbb>=4.2.0
+# schwab-py>=1.4.0
