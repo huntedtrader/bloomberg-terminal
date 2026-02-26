@@ -406,7 +406,8 @@ def render_sidebar():
 
         # Ticker select
         st.markdown('<div class="bb-sub-header">SECURITY</div>', unsafe_allow_html=True)
-        ticker = st.selectbox("", WATCHLIST, index=WATCHLIST.index(st.session_state.ticker),
+        ticker = st.selectbox("Select security", WATCHLIST,
+                              index=WATCHLIST.index(st.session_state.ticker),
                               label_visibility="collapsed")
         if ticker != st.session_state.ticker:
             st.session_state.ticker = ticker
@@ -422,7 +423,7 @@ def render_sidebar():
         st.session_state.auto_refresh = st.checkbox(
             "AUTO-REFRESH", value=st.session_state.auto_refresh)
         st.session_state.refresh_interval = st.selectbox(
-            "Interval", [15, 30, 60, 120], index=1,
+            "Refresh interval", [15, 30, 60, 120], index=1,
             format_func=lambda v: f"{v}s",
             label_visibility="collapsed",
         )

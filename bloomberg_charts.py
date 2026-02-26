@@ -280,8 +280,8 @@ def fig_markov_heatmap(current_state: int) -> go.Figure:
     fig.update_layout(**_base_layout(
         title=dict(text=f"MARKOV TRANSITIONS  |  CURRENT: STATE {current_state}",
                    font=dict(color=AMBER, size=11), x=0.01),
-        xaxis=dict(side="top", tickfont=dict(color=AMBER, size=9), gridcolor="transparent"),
-        yaxis=dict(autorange="reversed", tickfont=dict(color=AMBER, size=9), gridcolor="transparent"),
+        xaxis=dict(side="top", tickfont=dict(color=AMBER, size=9), gridcolor="rgba(0,0,0,0)"),
+        yaxis=dict(autorange="reversed", tickfont=dict(color=AMBER, size=9), gridcolor="rgba(0,0,0,0)"),
     ))
     return fig
 
@@ -311,7 +311,7 @@ def fig_watchlist_heatmap(watchlist_data: List[dict]) -> go.Figure:
         hovertemplate="%{label}: %{text}<extra></extra>",
         marker=dict(
             colors=df["change_pct"],
-            colorscale=[[-1, RED], [0, "#1a1000"], [1, GREEN]],
+            colorscale=[[0, RED], [0.5, "#1a1000"], [1, GREEN]],
             cmin=-3, cmid=0, cmax=3,
             showscale=False,
             line=dict(width=2, color=BG),
@@ -346,7 +346,7 @@ def fig_next_state_probs(probs: Dict[int, float], current_state: int) -> go.Figu
     fig.update_layout(**_base_layout(
         title=dict(text="NEXT-STATE PROBS  |  MARKOV", font=dict(color=AMBER, size=11), x=0.01),
         xaxis=dict(tickformat=".0%", range=[0, 1], gridcolor=GRAY),
-        yaxis=dict(gridcolor="transparent"),
+        yaxis=dict(gridcolor="rgba(0,0,0,0)"),
         bargap=0.3, showlegend=False, height=180,
     ))
     return fig
